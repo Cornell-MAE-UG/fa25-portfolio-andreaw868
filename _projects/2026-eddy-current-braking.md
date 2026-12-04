@@ -3,7 +3,7 @@ layout: project
 title: Eddy Current Braking System for CUAir Airdrop
 description: For MAE 3260 (System Dynamics), my group designed a PID-controlled eddy current brake to slow CUAir's airdrop payload to a safe landing speed, and I compared it against a passive braking system.
 technologies: [Block Diagrams, Transfer Functions, PID Control, Python Simulation]
-image: /assets/images/eddy_brake_system.png
+image: /assets/images/eddy_brake_block_diagram.jpg
 ---
 
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" async></script>
@@ -22,13 +22,15 @@ An eddy current is a closed loop of electrical current induced inside a conducto
 
 Our success criteria were for the payload to land at **3 m/s or slower** and within a **50 ft (15.24 m) radius** of the target.
 
-![Possible payload weight distribution]({{ "/assets/images/eddy_brake_weight_distribution.png" | relative_url }})
+![Possible payload weight distribution]({{ "/assets/images/eddy_brake_weight_distribution.png" | relative_url }}){: style="max-width:100%; height:auto; display:block; margin:1em 0;"}
 
 ## Block Diagram
 
 The inputs known before competition are the required landing speed and the drop height. A PID controller sets the electromagnet current, which passes through a current limiter to protect the aircraft's power budget. An encoder measures the spool's rotation rate, which is compared to the reference rate to close the feedback loop.
 
-![Block diagram]({{ "/assets/images/eddy_brake_block_diagram.jpg" | relative_url }})
+![Proposed physical system]({{ "/assets/images/eddy_brake_system.png" | relative_url }}){: style="max-width:100%; height:auto; display:block; margin:1em 0;"}
+
+![Block diagram]({{ "/assets/images/eddy_brake_block_diagram.jpg" | relative_url }}){: style="max-width:100%; height:auto; display:block; margin:1em 0;"}
 
 ## Transfer Function
 
@@ -78,15 +80,23 @@ I simulated both systems across the full range of payload weights, including air
 
 **Passive braking:** With the magnet tuned for 1.58 lbs, payloads at or below 1.58 lbs land slowly enough. However, lighter payloads fall for longer, so the wind pushes them farther off target, and only payloads of 0.9 lbs or more stay within the drop radius. Only payloads between **0.9 and 1.58 lbs** pass both requirements, which is about **45%** of the expected weight distribution.
 
-![Passive braking system performance]({{ "/assets/images/eddy_brake_passive_results.png" | relative_url }})
+![Passive brake: landing speed vs weight]({{ "/assets/images/eddy_brake_passive_1.png" | relative_url }}){: style="width:550px; max-width:100%; height:auto; display:block; margin:1em 0;"}
+
+![Passive brake: wind-drift error vs weight]({{ "/assets/images/eddy_brake_passive_2.png" | relative_url }}){: style="width:550px; max-width:100%; height:auto; display:block; margin:1em 0;"}
+
+![Passive brake: success region under weight distribution]({{ "/assets/images/eddy_brake_passive_3.png" | relative_url }}){: style="width:550px; max-width:100%; height:auto; display:block; margin:1em 0;"}
 
 **PID-controlled braking:** Every payload meets the landing speed requirement, and every payload of 0.11 lbs or more stays within the drop radius. About **99.9%** of payloads pass both requirements.
 
-![PID braking system performance]({{ "/assets/images/eddy_brake_pid_results.png" | relative_url }})
+![PID brake: landing speed vs weight]({{ "/assets/images/eddy_brake_pid_1.png" | relative_url }}){: style="width:550px; max-width:100%; height:auto; display:block; margin:1em 0;"}
+
+![PID brake: wind-drift error vs weight]({{ "/assets/images/eddy_brake_pid_2.png" | relative_url }}){: style="width:550px; max-width:100%; height:auto; display:block; margin:1em 0;"}
+
+![PID brake: success region under weight distribution]({{ "/assets/images/eddy_brake_pid_3.png" | relative_url }}){: style="width:550px; max-width:100%; height:auto; display:block; margin:1em 0;"}
 
 I also simulated the PID system's response over time for 0.5, 1.5, and 3 lb payloads. In each case, the descent speed overshoots briefly and settles to 3 m/s within about 3 to 4 seconds. At the max weight of 3 lbs, the coil needs about 0.6 A, which a standard 5 V source can supply as long as the coil resistance stays below about 8 Ω.
 
-![PID system response over time]({{ "/assets/images/eddy_brake_pid_response.png" | relative_url }})
+![PID system response over time]({{ "/assets/images/eddy_brake_pid_response.png" | relative_url }}){: style="max-width:100%; height:auto; display:block; margin:1em 0;"}
 
 ## Conclusion
 
